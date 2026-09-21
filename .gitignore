@@ -1,0 +1,6 @@
+﻿venv/
+__pycache__/
+*.pyc
+.streamlit/
+*.pkl
+data/python_defects.csv
