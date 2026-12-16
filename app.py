@@ -1000,7 +1000,8 @@ try:
         st.dataframe(
             raw_df,
             use_container_width=True,
-            hide_index=True
+            hide_index=True,
+            theme="light",
         )
 
         # Source composition graph
@@ -1088,7 +1089,8 @@ try:
                     ascending=False
                 ),
                 use_container_width=True,
-                hide_index=True
+                hide_index=True,
+                theme="light",
             )
 
             risky_functions = function_df[
@@ -1115,7 +1117,8 @@ try:
                 st.dataframe(
                     risky_functions,
                     use_container_width=True,
-                    hide_index=True
+                    hide_index=True,
+                    theme="light",
                 )
 
             else:
@@ -1254,7 +1257,8 @@ try:
                 st.dataframe(
                     importance.head(10),
                     use_container_width=True,
-                    hide_index=True
+                    hide_index=True,
+                    theme="light",
                 )
 
             else:
@@ -1289,7 +1293,8 @@ try:
             st.dataframe(
                 builtin,
                 use_container_width=True,
-                hide_index=True
+                hide_index=True,
+                theme="light",
             )
 
 
@@ -1431,7 +1436,8 @@ try:
                     st.dataframe(
                         comparison_df,
                         use_container_width=True,
-                        hide_index=True
+                        hide_index=True,
+                        theme="light",
                     )
 
                     st.subheader("Metric Changes")
@@ -1488,7 +1494,8 @@ try:
                                 result["changed_functions"]
                             ),
                             use_container_width=True,
-                            hide_index=True
+                            hide_index=True,
+                            theme="light",
                         )
                     else:
                         st.write("No complexity changes detected.")
