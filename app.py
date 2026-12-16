@@ -164,6 +164,34 @@ header[data-testid="stHeader"] {
     background-color: #E9E5DF !important;
 }
 
+/* Uploaded file chip */
+[data-testid="stFileUploaderFile"] {
+    background-color: #F5F1EB !important;
+    border: 1px solid #DCD4CB !important;
+    border-radius: 10px !important;
+    color: #514D49 !important;
+}
+
+/* Download buttons */
+.stDownloadButton button {
+    background-color: #DCD1D0 !important;
+    color: #514D49 !important;
+    border: 1px solid #B6A5A7 !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+/* Download button hover */
+.stDownloadButton button:hover {
+    background-color: #CFC0BE !important;
+    color: #514D49 !important;
+    border-color: #9E8D8D !important;
+}
+
+[data-testid="stFileUploaderFile"] * {
+    color: #514D49 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -997,11 +1025,14 @@ try:
 
         })
 
-        st.dataframe(
-            raw_df,
-            use_container_width=True,
-            hide_index=True,
-            
+        st.table(
+            raw_df.style
+            .set_properties(**{
+                "background-color": "#F5F1EB",
+                "color": "#514D49",
+                "border-color": "#DCD4CB"
+            })
+            .hide(axis="index")
         )
 
         # Source composition graph
