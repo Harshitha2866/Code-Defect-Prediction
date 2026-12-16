@@ -1086,14 +1086,15 @@ try:
 
             function_df = pd.DataFrame(functions)
 
-            st.dataframe(
-                function_df.sort_values(
-                    "Cyclomatic complexity",
-                    ascending=False
-                ),
-                use_container_width=True,
-                hide_index=True,
-            )
+            st.table(
+    dataframe_name.style
+    .set_properties(**{
+        "background-color": "#F5F1EB",
+        "color": "#514D49",
+        "border-color": "#DCD4CB"
+    })
+    .hide(axis="index")
+)
 
             risky_functions = function_df[
                 (
@@ -1116,11 +1117,15 @@ try:
                     "crossed one or more review thresholds."
                 )
 
-                st.dataframe(
-                    risky_functions,
-                    use_container_width=True,
-                    hide_index=True,
-                )
+                st.table(
+    dataframe_name.style
+    .set_properties(**{
+        "background-color": "#F5F1EB",
+        "color": "#514D49",
+        "border-color": "#DCD4CB"
+    })
+    .hide(axis="index")
+)
 
             else:
 
@@ -1255,11 +1260,15 @@ try:
 
                 plt.close(fig)
 
-                st.dataframe(
-                    importance.head(10),
-                    use_container_width=True,
-                    hide_index=True,
-                )
+                st.table(
+    dataframe_name.style
+    .set_properties(**{
+        "background-color": "#F5F1EB",
+        "color": "#514D49",
+        "border-color": "#DCD4CB"
+    })
+    .hide(axis="index")
+)
 
             else:
 
@@ -1290,11 +1299,15 @@ try:
             "Show built-in Random Forest importance"
         ):
 
-            st.dataframe(
-                builtin,
-                use_container_width=True,
-                hide_index=True,
-            )
+            st.table(
+    dataframe_name.style
+    .set_properties(**{
+        "background-color": "#F5F1EB",
+        "color": "#514D49",
+        "border-color": "#DCD4CB"
+    })
+    .hide(axis="index")
+)
 
 
     # ==================================================
@@ -1432,11 +1445,15 @@ try:
                         ]
                     })
 
-                    st.dataframe(
-                        comparison_df,
-                        use_container_width=True,
-                        hide_index=True,
-                    )
+                    st.table(
+    dataframe_name.style
+    .set_properties(**{
+        "background-color": "#F5F1EB",
+        "color": "#514D49",
+        "border-color": "#DCD4CB"
+    })
+    .hide(axis="index")
+)
 
                     st.subheader("Metric Changes")
 
@@ -1487,13 +1504,15 @@ try:
                     st.write("**Changed Function Complexity**")
 
                     if result["changed_functions"]:
-                        st.dataframe(
-                            pd.DataFrame(
-                                result["changed_functions"]
-                            ),
-                            use_container_width=True,
-                            hide_index=True,
-                        )
+                        st.table(
+    dataframe_name.style
+    .set_properties(**{
+        "background-color": "#F5F1EB",
+        "color": "#514D49",
+        "border-color": "#DCD4CB"
+    })
+    .hide(axis="index")
+)
                     else:
                         st.write("No complexity changes detected.")
 
