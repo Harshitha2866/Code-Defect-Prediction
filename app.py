@@ -997,11 +997,14 @@ try:
 
         })
 
-        st.dataframe(
-            raw_df,
-            use_container_width=True,
-            hide_index=True,
-            
+        st.table(
+            raw_df.style
+            .set_properties(**{
+                "background-color": "#F5F1EB",
+                "color": "#514D49",
+                "border-color": "#DCD4CB"
+            })
+            .hide(axis="index")
         )
 
         # Source composition graph
