@@ -28,8 +28,6 @@ st.set_page_config(
 
 
 
-
-
 # --------------------------------------------------
 # CUSTOM THEME
 # --------------------------------------------------
@@ -113,6 +111,36 @@ div[data-testid="stMetricValue"] div {
     color: #514D49 !important;
 }
 
+/* =================================
+   FILE UPLOADER - LIGHT THEME
+================================= */
+
+/* Entire uploader */
+[data-testid="stFileUploader"] {
+    background-color: #F5F1EB !important;
+    border-radius: 12px !important;
+}
+
+/* Upload dropzone */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #F5F1EB !important;
+    border: 1px dashed #B6A5A7 !important;
+    border-radius: 12px !important;
+}
+
+/* Dropzone text */
+[data-testid="stFileUploaderDropzone"] * {
+    color: #514D49 !important;
+}
+
+/* Upload button */
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #DCD1D0 !important;
+    color: #514D49 !important;
+    border: 1px solid #B6A5A7 !important;
+    border-radius: 8px !important;
+}
+
 /* Uploaded file chip */
 [data-testid="stFileUploaderFile"],
 [data-testid="stFileUploaderFile"] > div {
@@ -123,7 +151,7 @@ div[data-testid="stMetricValue"] div {
     box-shadow: none !important;
 }
 
-/* Filename and file size */
+/* Uploaded filename and file size */
 [data-testid="stFileUploaderFile"] p,
 [data-testid="stFileUploaderFile"] span,
 [data-testid="stFileUploaderFile"] small {
