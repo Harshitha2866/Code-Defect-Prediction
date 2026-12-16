@@ -1001,7 +1001,7 @@ try:
             raw_df,
             use_container_width=True,
             hide_index=True,
-            theme="light",
+            
         )
 
         # Source composition graph
@@ -1090,7 +1090,6 @@ try:
                 ),
                 use_container_width=True,
                 hide_index=True,
-                theme="light",
             )
 
             risky_functions = function_df[
@@ -1118,7 +1117,6 @@ try:
                     risky_functions,
                     use_container_width=True,
                     hide_index=True,
-                    theme="light",
                 )
 
             else:
@@ -1258,7 +1256,6 @@ try:
                     importance.head(10),
                     use_container_width=True,
                     hide_index=True,
-                    theme="light",
                 )
 
             else:
@@ -1294,7 +1291,6 @@ try:
                 builtin,
                 use_container_width=True,
                 hide_index=True,
-                theme="light",
             )
 
 
@@ -1437,7 +1433,6 @@ try:
                         comparison_df,
                         use_container_width=True,
                         hide_index=True,
-                        theme="light",
                     )
 
                     st.subheader("Metric Changes")
@@ -1495,7 +1490,6 @@ try:
                             ),
                             use_container_width=True,
                             hide_index=True,
-                            theme="light",
                         )
                     else:
                         st.write("No complexity changes detected.")
