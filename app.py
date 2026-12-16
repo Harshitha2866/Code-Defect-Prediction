@@ -192,6 +192,36 @@ header[data-testid="stHeader"] {
     color: #514D49 !important;
 }
 
+/* Uploaded file containers */
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderFile"] > div {
+    background-color: #F5F1EB !important;
+    border: 1px solid #DCD4CB !important;
+    border-radius: 10px !important;
+    color: #514D49 !important;
+}
+
+/* Uploaded file names and details */
+[data-testid="stFileUploaderFile"] * {
+    color: #514D49 !important;
+}
+
+/* Built-in importance expander */
+[data-testid="stExpander"] details {
+    background-color: #F5F1EB !important;
+    border: 1px solid #DCD4CB !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stExpander"] summary {
+    background-color: #F5F1EB !important;
+    color: #514D49 !important;
+}
+
+[data-testid="stExpander"] summary * {
+    color: #514D49 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
