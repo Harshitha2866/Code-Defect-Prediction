@@ -32,6 +32,7 @@ st.set_page_config(
 # CUSTOM THEME
 # --------------------------------------------------
 
+
 st.markdown("""
 <style>
 
@@ -47,7 +48,7 @@ st.markdown("""
     max-width: 100%;
 }
 
-/* All headings */
+/* Headings */
 h1, h2, h3, h4, h5, h6,
 .stMarkdown h1,
 .stMarkdown h2,
@@ -114,20 +115,89 @@ div[data-testid="stMetricValue"] div {
     color: #514D49 !important;
 }
 
-/* File uploader */
+/* File uploader container */
 div[data-testid="stFileUploader"] {
-    background-color: #F5F1EB;
+    background-color: #F5F1EB !important;
     border: 1px dashed #B6A5A7;
     border-radius: 14px;
     padding: 12px;
 }
 
-div[data-testid="stFileUploader"] * {
+/* File uploader dropzone */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #F5F1EB !important;
+    border: 1px dashed #B6A5A7 !important;
+    border-radius: 12px;
+}
+
+[data-testid="stFileUploaderDropzone"] * {
     color: #514D49 !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #E3DED5 !important;
+    color: #514D49 !important;
+    border: 1px solid #B6A5A7 !important;
+}
+
+/* Uploaded file chip */
+div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] {
+    background: #F5F1EB !important;
+    background-color: #F5F1EB !important;
+    border: 1px solid #DCD4CB !important;
+    border-radius: 10px !important;
+    color: #514D49 !important;
+    box-shadow: none !important;
+}
+
+/* Uploaded file chip - nested elements */
+div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] > div {
+    background: #F5F1EB !important;
+    background-color: #F5F1EB !important;
+    color: #514D49 !important;
+}
+
+/* Uploaded filename and file size */
+div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] * {
+    color: #514D49 !important;
+}
+
+/* Keep file removal button visible */
+div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] button {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+/* Download buttons */
+.stDownloadButton button {
+    background-color: #DCD1D0 !important;
+    color: #514D49 !important;
+    border: 1px solid #B6A5A7 !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.stDownloadButton button:hover {
+    background-color: #CFC0BE !important;
+    color: #514D49 !important;
+    border-color: #9E8D8D !important;
 }
 
 /* Dataframes */
 [data-testid="stDataFrame"] {
+    color: #514D49 !important;
+}
+
+/* Expander */
+[data-testid="stExpander"] details {
+    background-color: #F5F1EB !important;
+    border: 1px solid #DCD4CB !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary * {
+    background-color: #F5F1EB !important;
     color: #514D49 !important;
 }
 
@@ -141,85 +211,9 @@ div[data-testid="stAlert"] {
     background-color: #9C858D;
 }
 
-/* File uploader dropzone */
-[data-testid="stFileUploaderDropzone"] {
-    background-color: #F5F1EB !important;
-    border: 1px dashed #B6A5A7 !important;
-    border-radius: 12px;
-}
-
-/* File uploader text and icons */
-[data-testid="stFileUploaderDropzone"] * {
-    color: #514D49 !important;
-}
-
-/* Upload button */
-[data-testid="stFileUploaderDropzone"] button {
-    background-color: #E3DED5 !important;
-    border: 1px solid #B6A5A7 !important;
-}
-
 /* Top Streamlit header */
 header[data-testid="stHeader"] {
     background-color: #E9E5DF !important;
-}
-
-/* Uploaded file chip */
-[data-testid="stFileUploaderFile"] {
-    background-color: #F5F1EB !important;
-    border: 1px solid #DCD4CB !important;
-    border-radius: 10px !important;
-    color: #514D49 !important;
-}
-
-/* Download buttons */
-.stDownloadButton button {
-    background-color: #DCD1D0 !important;
-    color: #514D49 !important;
-    border: 1px solid #B6A5A7 !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
-}
-
-/* Download button hover */
-.stDownloadButton button:hover {
-    background-color: #CFC0BE !important;
-    color: #514D49 !important;
-    border-color: #9E8D8D !important;
-}
-
-[data-testid="stFileUploaderFile"] * {
-    color: #514D49 !important;
-}
-
-/* Uploaded file containers */
-[data-testid="stFileUploaderFile"],
-[data-testid="stFileUploaderFile"] > div {
-    background-color: #F5F1EB !important;
-    border: 1px solid #DCD4CB !important;
-    border-radius: 10px !important;
-    color: #514D49 !important;
-}
-
-/* Uploaded file names and details */
-[data-testid="stFileUploaderFile"] * {
-    color: #514D49 !important;
-}
-
-/* Built-in importance expander */
-[data-testid="stExpander"] details {
-    background-color: #F5F1EB !important;
-    border: 1px solid #DCD4CB !important;
-    border-radius: 10px !important;
-}
-
-[data-testid="stExpander"] summary {
-    background-color: #F5F1EB !important;
-    color: #514D49 !important;
-}
-
-[data-testid="stExpander"] summary * {
-    color: #514D49 !important;
 }
 
 </style>
