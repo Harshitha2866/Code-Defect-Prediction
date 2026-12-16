@@ -997,14 +997,11 @@ try:
 
         })
 
-        st.table(
-            raw_df.style
-            .set_properties(**{
-                "background-color": "#F5F1EB",
-                "color": "#514D49",
-                "border-color": "#DCD4CB"
-            })
-            .hide(axis="index")
+        st.dataframe(
+            raw_df,
+            use_container_width=True,
+            hide_index=True,
+            
         )
 
         # Source composition graph
@@ -1087,14 +1084,15 @@ try:
             function_df = pd.DataFrame(functions)
 
             st.table(
-    dataframe_name.style
-    .set_properties(**{
-        "background-color": "#F5F1EB",
-        "color": "#514D49",
-        "border-color": "#DCD4CB"
-    })
-    .hide(axis="index")
-)
+                function_df.sort_values(
+                    "Cyclomatic complexity",
+                    ascending=False
+                ).style.set_properties(**{
+                    "background-color": "#F5F1EB",
+                    "color": "#514D49",
+                    "border-color": "#DCD4CB"
+                }).hide(axis="index")
+            )
 
             risky_functions = function_df[
                 (
@@ -1118,14 +1116,12 @@ try:
                 )
 
                 st.table(
-    dataframe_name.style
-    .set_properties(**{
-        "background-color": "#F5F1EB",
-        "color": "#514D49",
-        "border-color": "#DCD4CB"
-    })
-    .hide(axis="index")
-)
+                    risky_functions.style.set_properties(**{
+                        "background-color": "#F5F1EB",
+                        "color": "#514D49",
+                        "border-color": "#DCD4CB"
+                    }).hide(axis="index")
+                )
 
             else:
 
@@ -1261,14 +1257,12 @@ try:
                 plt.close(fig)
 
                 st.table(
-    dataframe_name.style
-    .set_properties(**{
-        "background-color": "#F5F1EB",
-        "color": "#514D49",
-        "border-color": "#DCD4CB"
-    })
-    .hide(axis="index")
-)
+                    importance.head(10).style.set_properties(**{
+                        "background-color": "#F5F1EB",
+                        "color": "#514D49",
+                        "border-color": "#DCD4CB"
+                    }).hide(axis="index")
+                )
 
             else:
 
@@ -1300,14 +1294,12 @@ try:
         ):
 
             st.table(
-    dataframe_name.style
-    .set_properties(**{
-        "background-color": "#F5F1EB",
-        "color": "#514D49",
-        "border-color": "#DCD4CB"
-    })
-    .hide(axis="index")
-)
+                builtin.style.set_properties(**{
+                    "background-color": "#F5F1EB",
+                    "color": "#514D49",
+                    "border-color": "#DCD4CB"
+                }).hide(axis="index")
+            )
 
 
     # ==================================================
@@ -1446,14 +1438,12 @@ try:
                     })
 
                     st.table(
-    dataframe_name.style
-    .set_properties(**{
-        "background-color": "#F5F1EB",
-        "color": "#514D49",
-        "border-color": "#DCD4CB"
-    })
-    .hide(axis="index")
-)
+                        comparison_df.style.set_properties(**{
+                            "background-color": "#F5F1EB",
+                            "color": "#514D49",
+                            "border-color": "#DCD4CB"
+                        }).hide(axis="index")
+                    )
 
                     st.subheader("Metric Changes")
 
@@ -1505,14 +1495,14 @@ try:
 
                     if result["changed_functions"]:
                         st.table(
-    dataframe_name.style
-    .set_properties(**{
-        "background-color": "#F5F1EB",
-        "color": "#514D49",
-        "border-color": "#DCD4CB"
-    })
-    .hide(axis="index")
-)
+                            pd.DataFrame(
+                                result["changed_functions"]
+                            ).style.set_properties(**{
+                                "background-color": "#F5F1EB",
+                                "color": "#514D49",
+                                "border-color": "#DCD4CB"
+                            }).hide(axis="index")
+                        )
                     else:
                         st.write("No complexity changes detected.")
 
