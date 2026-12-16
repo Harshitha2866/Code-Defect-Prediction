@@ -43,8 +43,8 @@ st.markdown("""
 
 /* Main content spacing */
 .block-container {
-    padding: 2rem 2.5rem;
-    max-width: 1450px;
+    padding: 2rem 3rem;
+    max-width: 100%;
 }
 
 /* All headings */
@@ -139,6 +139,29 @@ div[data-testid="stAlert"] {
 /* Progress bar */
 .stProgress > div > div > div {
     background-color: #9C858D;
+}
+
+/* File uploader dropzone */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #F5F1EB !important;
+    border: 1px dashed #B6A5A7 !important;
+    border-radius: 12px;
+}
+
+/* File uploader text and icons */
+[data-testid="stFileUploaderDropzone"] * {
+    color: #514D49 !important;
+}
+
+/* Upload button */
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #E3DED5 !important;
+    border: 1px solid #B6A5A7 !important;
+}
+
+/* Top Streamlit header */
+header[data-testid="stHeader"] {
+    background-color: #E9E5DF !important;
 }
 
 </style>
