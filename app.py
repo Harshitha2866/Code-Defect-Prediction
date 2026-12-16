@@ -27,6 +27,7 @@ st.set_page_config(
 )
 
 
+
 # --------------------------------------------------
 # CUSTOM THEME
 # --------------------------------------------------
@@ -34,28 +35,50 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+/* Main background */
 .stApp {
     background-color: #E9E5DF;
+    color: #514D49 !important;
 }
 
+/* Main content spacing */
 .block-container {
     padding: 2rem 2.5rem;
     max-width: 1450px;
 }
 
-h1, h2, h3 {
-    color: #514D49;
+/* All headings */
+h1, h2, h3, h4, h5, h6,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3 {
+    color: #514D49 !important;
     font-weight: 650;
 }
 
-p, label {
+/* General text */
+p, label, span, li,
+.stMarkdown,
+.stCaption,
+[data-testid="stCaptionContainer"] {
     color: #625C57;
 }
 
+/* Sidebar */
 section[data-testid="stSidebar"] {
     background-color: #DAD3C9;
 }
 
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #514D49 !important;
+}
+
+/* Metric cards */
 div[data-testid="stMetric"] {
     background-color: #F5F1EB;
     border: 1px solid #DCD4CB;
@@ -64,30 +87,34 @@ div[data-testid="stMetric"] {
     box-shadow: 0 3px 10px rgba(81,77,73,0.04);
 }
 
-div[data-testid="stMetricLabel"] {
-    color: #81766F;
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] p {
+    color: #625C57 !important;
 }
 
-div[data-testid="stMetricValue"] {
-    color: #514D49;
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] div {
+    color: #514D49 !important;
 }
 
+/* Tabs */
 .stTabs [data-baseweb="tab-list"] {
     gap: 14px;
     background: transparent;
 }
 
 .stTabs [data-baseweb="tab"] {
-    color: #756D68;
+    color: #625C57 !important;
     border-radius: 9px;
     padding: 10px 16px;
 }
 
 .stTabs [aria-selected="true"] {
     background-color: #DCD1D0;
-    color: #514D49;
+    color: #514D49 !important;
 }
 
+/* File uploader */
 div[data-testid="stFileUploader"] {
     background-color: #F5F1EB;
     border: 1px dashed #B6A5A7;
@@ -95,10 +122,21 @@ div[data-testid="stFileUploader"] {
     padding: 12px;
 }
 
+div[data-testid="stFileUploader"] * {
+    color: #514D49 !important;
+}
+
+/* Dataframes */
+[data-testid="stDataFrame"] {
+    color: #514D49 !important;
+}
+
+/* Alerts */
 div[data-testid="stAlert"] {
     border-radius: 12px;
 }
 
+/* Progress bar */
 .stProgress > div > div > div {
     background-color: #9C858D;
 }
